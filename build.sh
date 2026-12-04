@@ -5,11 +5,11 @@ cd "$(dirname "$0")"
 
 swift build -c release
 
-app="dist/Haftalık Plan.app"
+app="dist/Çetele.app"
 contents="$app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 install -m 644 Resources/AppIcon.icns "$contents/Resources/AppIcon.icns"
-install -m 755 .build/release/HaftalikPlan "$contents/MacOS/HaftalikPlan"
+install -m 755 .build/release/Cetele "$contents/MacOS/Cetele"
 
 cat > "$contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -19,13 +19,13 @@ cat > "$contents/Info.plist" <<'PLIST'
     <key>CFBundleDevelopmentRegion</key>
     <string>tr</string>
     <key>CFBundleExecutable</key>
-    <string>HaftalikPlan</string>
+    <string>Cetele</string>
     <key>CFBundleIdentifier</key>
-    <string>com.nuvedigital.haftalikplan</string>
+    <string>com.nuvedigital.cetele</string>
     <key>CFBundleName</key>
-    <string>Haftalık Plan</string>
+    <string>Çetele</string>
     <key>CFBundleDisplayName</key>
-    <string>Haftalık Plan</string>
+    <string>Çetele</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon.icns</string>
     <key>CFBundlePackageType</key>
@@ -37,9 +37,9 @@ cat > "$contents/Info.plist" <<'PLIST'
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>Haftalık Plan, takvimindeki etkinlikleri haftalık tabloda göstermek için takvimini okur; hiçbir şey yazmaz.</string>
+    <string>Çetele, takvimindeki etkinlikleri haftalık tabloda göstermek için takvimini okur; hiçbir şey yazmaz.</string>
     <key>NSCalendarsUsageDescription</key>
-    <string>Haftalık Plan, takvimindeki etkinlikleri haftalık tabloda göstermek için takvimini okur; hiçbir şey yazmaz.</string>
+    <string>Çetele, takvimindeki etkinlikleri haftalık tabloda göstermek için takvimini okur; hiçbir şey yazmaz.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>
@@ -48,4 +48,4 @@ PLIST
 
 codesign --force --deep -s - "$app"
 mkdir -p "$HOME/Applications"
-ditto "$app" "$HOME/Applications/Haftalık Plan.app"
+ditto "$app" "$HOME/Applications/Çetele.app"

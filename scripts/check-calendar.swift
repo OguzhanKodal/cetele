@@ -86,7 +86,7 @@ struct CalendarChecks {
                  "calendarTitle": "Tatiller", "colorHex": "#9A6D30", "id": "tatil"]
             ]
             try JSONSerialization.data(withJSONObject: records).write(to: url)
-            let service = PlannerCalendarStore(environment: ["HAFTALIK_PLAN_MOCK_EVENTS": url.path])
+            let service = PlannerCalendarStore(environment: ["CETELE_MOCK_EVENTS": url.path])
             service.refresh(week)
             try require(service.access == .ready && service.calendars.count == 2, "Örnek takvimler")
             let days = service.days(in: week, selected: nil)

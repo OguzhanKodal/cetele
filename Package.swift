@@ -2,8 +2,8 @@
 import PackageDescription
 
 let package = Package(
-    name: "HaftalikPlan",
+    name: "Cetele",
     platforms: [.macOS(.v14)],
-    targets: [.executableTarget(name: "HaftalikPlan")],
+    targets: [.executableTarget(name: "Cetele")],
     swiftLanguageModes: [.v5]
 )

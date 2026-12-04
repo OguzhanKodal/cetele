@@ -19,7 +19,7 @@ struct PlannerApp: App {
     }
 
     var body: some Scene {
-        Window("Haftalık Plan", id: "planner") {
+        Window("Çetele", id: "planner") {
             PlannerView(store: store, miniTimer: miniTimer, calendars: calendars,
                         statisticsGoalID: $statisticsGoalID)
                 .environment(\.locale, Locale(identifier: "tr_TR"))
@@ -35,7 +35,7 @@ struct PlannerApp: App {
         .commands {
             StatisticsCommands(goalID: $statisticsGoalID)
             CommandGroup(replacing: .appInfo) {
-                SettingsLink { Text("Haftalık Plan Hakkında") }
+                SettingsLink { Text("Çetele Hakkında") }
             }
             CommandGroup(replacing: .windowSize) {
                 Button("Küçült") { NSApp.keyWindow?.miniaturize(nil) }
@@ -57,7 +57,7 @@ struct PlannerApp: App {
             if let timer = store.data.timer, let goal = store.timerGoal {
                 Label("\(goal.name) \(timer.display(at: clock.now))", systemImage: "clock")
             } else {
-                Image(systemName: "clock").accessibilityLabel("Haftalık Plan sayacı")
+                Image(systemName: "clock").accessibilityLabel("Çetele sayacı")
             }
         }
         .menuBarExtraStyle(.window)
@@ -67,7 +67,7 @@ struct PlannerApp: App {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable().frame(width: 66, height: 66)
                     .accessibilityHidden(true)
-                Text("Haftalık Plan").font(Theme.title(22, weight: .bold))
+                Text("Çetele").font(Theme.title(22, weight: .bold))
                 Text("Sürüm 1.0").foregroundStyle(.secondary)
                 Link("Powered by Nüve Dijital", destination: URL(string: "https://nuvedigital.com")!)
                     .padding(.top, 5)

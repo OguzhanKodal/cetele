@@ -10,12 +10,26 @@ final class PlannerStore: ObservableObject {
     private var canSave = true
 
     static var defaultDataURL: URL {
-        if let path = ProcessInfo.processInfo.environment["HAFTALIK_PLAN_DATA"], !path.isEmpty {
+        if let path = ProcessInfo.processInfo.environment["CETELE_DATA"], !path.isEmpty {
             return URL(fileURLWithPath: path)
         }
-        return URL.applicationSupportDirectory
+        let url = URL.applicationSupportDirectory
+            .appending(path: "Cetele", directoryHint: .isDirectory)
+            .appending(path: "data.json")
+        migrateLegacyData(to: url)
+        return url
+    }
+
+    /// Uygulamanın eski adı "Haftalık Plan" iken veriler HaftalikPlan klasöründeydi.
+    /// Yeni dosya yoksa eskisini kopyalar; eski dosyaya dokunmaz.
+    private static func migrateLegacyData(to url: URL) {
+        let files = FileManager.default
+        let legacy = URL.applicationSupportDirectory
             .appending(path: "HaftalikPlan", directoryHint: .isDirectory)
             .appending(path: "data.json")
+        guard !files.fileExists(atPath: url.path), files.fileExists(atPath: legacy.path) else { return }
+        try? files.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? files.copyItem(at: legacy, to: url)
     }
 
     init(url: URL? = nil) {

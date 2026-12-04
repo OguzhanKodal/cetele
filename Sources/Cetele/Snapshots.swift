@@ -24,7 +24,7 @@ struct PlannerSnapshot {
     init?(arguments: [String]) {
         guard let index = arguments.firstIndex(of: "--snapshot"),
               arguments.indices.contains(index + 1),
-              let path = ProcessInfo.processInfo.environment["HAFTALIK_PLAN_DATA"],
+              let path = ProcessInfo.processInfo.environment["CETELE_DATA"],
               !path.isEmpty else { return nil }
         destination = URL(fileURLWithPath: arguments[index + 1])
         if let appearance = arguments.firstIndex(of: "--appearance"),

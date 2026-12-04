@@ -4,7 +4,7 @@ let files = FileManager.default
 let script = URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL
 let root = script.deletingLastPathComponent().deletingLastPathComponent()
 let resources = root.appendingPathComponent("Resources", isDirectory: true)
-let temp = files.temporaryDirectory.appendingPathComponent("HaftalikPlan-\(UUID())")
+let temp = files.temporaryDirectory.appendingPathComponent("Cetele-\(UUID())")
 let iconset = temp.appendingPathComponent("AppIcon.iconset")
 try files.createDirectory(at: iconset, withIntermediateDirectories: true)
 try files.createDirectory(at: resources, withIntermediateDirectories: true)

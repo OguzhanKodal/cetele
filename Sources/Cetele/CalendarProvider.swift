@@ -161,7 +161,7 @@ final class PlannerCalendarStore: ObservableObject {
     @Published var error: String?
 
     init(environment: [String: String] = ProcessInfo.processInfo.environment) {
-        if let path = environment["HAFTALIK_PLAN_MOCK_EVENTS"], !path.isEmpty {
+        if let path = environment["CETELE_MOCK_EVENTS"], !path.isEmpty {
             provider = MockCalendarProvider(url: URL(fileURLWithPath: path))
         } else {
             provider = EventKitCalendarProvider()
