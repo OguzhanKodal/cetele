@@ -34,8 +34,6 @@ Hesaplar haftalık plana kaydedilen süre ve durumları kullanır. Geçmişte ka
 
 Veriler `~/Library/Application Support/Cetele/data.json` dosyasına otomatik kaydedilir. Uygulamanın eski adı Haftalık Plan'dı; ilk açılışta `HaftalikPlan/data.json` varsa buraya kopyalanır, eskisi silinmez. Menü çubuğundaki saat simgesinden veya **Görevlerim** kutusundaki oynat düğmesinden sayaç başlatabilirsin. **Mini sayaç** diğer pencerelerin üzerinde durur ve konumunu hatırlar. **Durdur ve kaydet**, geçen süreyi en yakın dakikaya yuvarlayarak bugünün hücresine ekler. Kaydedilen en kısa süre bir dakikadır. Çalışan sayaç, uygulama kapalıyken de süreyi sayar.
 
-[Powered by Nüve Dijital](https://nuvedigital.com)
-
 ## Kısayollar
 
 | Kısayol | İşlem |
@@ -59,3 +57,9 @@ Simgeyi yeniden oluşturmak için `swift scripts/generate-icon.swift` çalışt�
 Takvim kontrollerini eski veri dosyasının bir test kopyasıyla çalıştırmak için `CETELE_DATA=/yol/eski-veri-kopyasi.json ./scripts/check-calendar.sh` kullan.
 
 İstatistik hesaplarını denetlemek için `./scripts/check-stats.sh` çalıştır. İstatistik görseli almak için örnek veriyle `--snapshot /yol/istatistik.png --statistics week|fourWeeks|twelveWeeks|all` kullan. Tek hedef için `--statistics-goal "Spor"`, 2× PNG dışa aktarımını denemek için `--export` ekle.
+
+## Lisans
+
+[MIT](LICENSE)
+
+[Powered by Nüve Dijital](https://nuvedigital.com)
